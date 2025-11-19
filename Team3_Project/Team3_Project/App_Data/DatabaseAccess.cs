@@ -10,9 +10,9 @@ public class DatabaseAccess {
 	public System.Data.DataSet GetDataSet() //Example function to run a "GET" stored procedure
 	{
 		try {
-			MySql.Data.MySqlClient.MySqlConnection connection = new MySql.Data.MySqlClient.MySqlConnection(this.conn2); //Make a new connection using our connection string
+			MySqlConnector.MySqlConnection connection = new MySqlConnector.MySqlConnection(this.conn2); //Make a new connection using our connection string
 			System.Data.DataSet ds = new System.Data.DataSet();
-			MySql.Data.MySqlClient.MySqlCommand cmd = new MySql.Data.MySqlClient.MySqlCommand("SELECT * FROM user limit 1000;" , connection);
+			MySqlConnector.MySqlCommand cmd = new MySqlConnector.MySqlCommand("SELECT * FROM user limit 1000;" , connection);
 			//MySqlCommand cmd = new MySqlCommand("<stored procedure name>", connection);
 			//cmd.CommandType = CommandType.StoredProcedure; //This tells it we are using a stored procedure instead of passing in a query of our own
 			//This is an alternative that would accomplish the same thing as the lines above
@@ -20,7 +20,7 @@ public class DatabaseAccess {
 			//cmd.Connection = connection
 			//cmd.CommandText = "<stored procedure name>"
 			//If the commandType is not specified as a stored procedure you can write a query in the CommandText field
-			MySql.Data.MySqlClient.MySqlDataAdapter da = new MySql.Data.MySqlClient.MySqlDataAdapter(cmd);
+			MySqlConnector.MySqlDataAdapter da = new MySqlConnector.MySqlDataAdapter(cmd);
 			try {
 				connection.Open();
 				da.Fill(ds); //Whatever the stored procedure queries is dumped into our dataset
@@ -41,15 +41,15 @@ public class DatabaseAccess {
 	public System.Data.DataSet InsertDataRow(System.String s , System.Int32 i)   //Example function that would insert a row into the table with values of s and i
 	{
 		try {
-			MySql.Data.MySqlClient.MySqlConnection connection = new MySql.Data.MySqlClient.MySqlConnection(this.conn);     //Make a new connection using our connection string
+			MySqlConnector.MySqlConnection connection = new MySqlConnector.MySqlConnection(this.conn);     //Make a new connection using our connection string
 			System.Data.DataSet ds = new System.Data.DataSet();
-			MySql.Data.MySqlClient.MySqlCommand cmd = new MySql.Data.MySqlClient.MySqlCommand("<stored procedure name>" , connection) {
+			MySqlConnector.MySqlCommand cmd = new MySqlConnector.MySqlCommand("<stored procedure name>" , connection) {
 				CommandType = System.Data.CommandType.StoredProcedure  //This tells it we are using a stored procedure instead of passing in a query of our own
 			};
-			cmd.Parameters.Add("@name" , MySql.Data.MySqlClient.MySqlDbType.VarChar , 100);  //Tells it we are passing in a parameter to the @name variable in the stored procedure
+			cmd.Parameters.Add("@name" , MySqlConnector.MySqlDbType.VarChar , 100);  //Tells it we are passing in a parameter to the @name variable in the stored procedure
 			cmd.Parameters[cmd.Parameters.Count - 1].Direction = System.Data.ParameterDirection.Input;  //Tells it that this is a value we are sending to the stored procedure
 			cmd.Parameters[cmd.Parameters.Count - 1].Value = s;     //Tells it what value we are sending it
-			cmd.Parameters.Add("@id" , MySql.Data.MySqlClient.MySqlDbType.Int32);
+			cmd.Parameters.Add("@id" , MySqlConnector.MySqlDbType.Int32);
 			cmd.Parameters[cmd.Parameters.Count - 1].Direction = System.Data.ParameterDirection.Input;
 			cmd.Parameters[cmd.Parameters.Count - 1].Value = i;
 			try {
@@ -78,8 +78,8 @@ public class DatabaseAccess {
 	//Insert a new user account with the username, email, and will hash the password and insert it
 	public void insertAccount(System.String username , System.String email , System.String password) {
 		try {
-			MySql.Data.MySqlClient.MySqlConnection connection = new MySql.Data.MySqlClient.MySqlConnection(this.conn2); //Make a new connection using our connection string
-			MySql.Data.MySqlClient.MySqlCommand cmd = new MySql.Data.MySqlClient.MySqlCommand("INSERT INTO user (name, password, email) VALUES ('" + username + "', '"
+			MySqlConnector.MySqlConnection connection = new MySqlConnector.MySqlConnection(this.conn2); //Make a new connection using our connection string
+			MySqlConnector.MySqlCommand cmd = new MySqlConnector.MySqlCommand("INSERT INTO user (name, password, email) VALUES ('" + username + "', '"
 				+ this.getHash(password) + "', '" + email + "');" , connection);
 			try {
 				connection.Open();
@@ -100,12 +100,12 @@ public class DatabaseAccess {
 	public System.Nullable<System.Boolean> comparePass(System.String email , System.String password) {
 		System.String hashedPass = "";
 		try {
-			MySql.Data.MySqlClient.MySqlConnection connection = new MySql.Data.MySqlClient.MySqlConnection(this.conn2); //Make a new connection using our connection string
-			MySql.Data.MySqlClient.MySqlCommand cmd = new MySql.Data.MySqlClient.MySqlCommand("SELECT password FROM user WHERE email = @email" , connection);
+			MySqlConnector.MySqlConnection connection = new MySqlConnector.MySqlConnection(this.conn2); //Make a new connection using our connection string
+			MySqlConnector.MySqlCommand cmd = new MySqlConnector.MySqlCommand("SELECT password FROM user WHERE email = @email" , connection);
 			cmd.Parameters.AddWithValue("@email" , email);
 			try {
 				connection.Open();
-				MySql.Data.MySqlClient.MySqlDataReader reader = cmd.ExecuteReader();
+				MySqlConnector.MySqlDataReader reader = cmd.ExecuteReader();
 				while (reader.Read()) {
 					hashedPass = reader.GetString(0);
 				}

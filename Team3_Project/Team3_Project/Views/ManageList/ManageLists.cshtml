@@ -4,7 +4,7 @@
     this.ViewBag.css = new System.String[] { "w3" };
     this.ViewBag.js = new System.String[] { "ajax", "event", "ManageLists" };
 }
-@if (@Session["UserId"] != null && ViewBag.can_manage)
+@if (Context.Session.GetInt32("UserId") != null && ViewBag.can_manage)
 {
     <h2>
         Managing: @ViewBag.list.name

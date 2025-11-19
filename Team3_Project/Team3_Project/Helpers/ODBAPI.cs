@@ -1,16 +1,18 @@
 ﻿namespace Team3_Project.Helpers {
 	public class ODBAPI {
+		private static readonly System.Net.Http.HttpClient httpClient = new System.Net.Http.HttpClient();
+		
 		public System.String GetAPIinfo(System.String apiString) {
 			System.String urlAddress = "http://www.omdbapi.com/?apikey=61c1a60f&" + apiString + "&plot=full";
-			System.Net.HttpWebRequest request = (System.Net.HttpWebRequest) System.Net.WebRequest.Create(urlAddress);
-			System.Net.HttpWebResponse response = (System.Net.HttpWebResponse) request.GetResponse();
-			if (response.StatusCode == System.Net.HttpStatusCode.OK) {
-				System.IO.Stream receiveStream = response.GetResponseStream();
-				System.IO.StreamReader readStream = response.CharacterSet == null ? new System.IO.StreamReader(receiveStream) : new System.IO.StreamReader(receiveStream , System.Text.Encoding.GetEncoding(response.CharacterSet));
-				System.String data = readStream.ReadToEnd();
-				response.Close();
-				readStream.Close();
-				return data;
+			try {
+				var response = httpClient.GetAsync(urlAddress).Result;
+				if (response.IsSuccessStatusCode) {
+					System.String data = response.Content.ReadAsStringAsync().Result;
+					return data;
+				}
+			}
+			catch {
+				return null;
 			}
 			return null;
 		}
