@@ -1,7 +1,9 @@
-﻿namespace Team3_Project.Controllers {
-	public class LandingController : System.Web.Mvc.Controller {
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace Team3_Project.Controllers {
+	public class LandingController : Controller {
 		// GET: Landing
-		public System.Web.Mvc.ActionResult Index() {
+		public IActionResult Index() {
 			return this.View();
 		}
 	}

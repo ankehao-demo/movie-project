@@ -44,7 +44,7 @@ else
 }
 <div id="light" class="white_content">
     Please enter the name of the new list:
-    <input type="hidden" name="user" id="user" value="@Session["UserId"]" />
+    <input type="hidden" name="user" id="user" value="@Context.Session.GetInt32("UserId")" />
     <input type="text" name="name" id="name" />
     <label>
         <input id="hidden" type="checkbox" value="0" />

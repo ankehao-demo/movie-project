@@ -4,10 +4,10 @@
 		private static System.String error = System.String.Empty;
 		private static readonly System.String connection_string;
 		static database() {
-			MySql.Data.MySqlClient.MySqlConnectionStringBuilder MySqlConnectionStringBuilder = new MySql.Data.MySqlClient.MySqlConnectionStringBuilder {
+			MySqlConnector.MySqlConnectionStringBuilder MySqlConnectionStringBuilder = new MySqlConnector.MySqlConnectionStringBuilder {
 				Password = "" ,
 				Server = "" ,
-				SslMode = MySql.Data.MySqlClient.MySqlSslMode.None ,
+				SslMode = MySqlConnector.MySqlSslMode.None ,
 				UserID = ""
 			};
 			connection_string = MySqlConnectionStringBuilder.ToString();
@@ -21,13 +21,13 @@
 		private static System.Data.DataTable run(System.String query) {
 			log = query;
 			System.Data.DataSet DataSet = new System.Data.DataSet();
-			using (MySql.Data.MySqlClient.MySqlConnection MySqlConnection = new MySql.Data.MySqlClient.MySqlConnection(connection_string)) {
-				using (MySql.Data.MySqlClient.MySqlCommand MySqlCommand = new MySql.Data.MySqlClient.MySqlCommand(query ?? System.String.Empty , MySqlConnection)) {
-					using (MySql.Data.MySqlClient.MySqlDataAdapter MySqlDataAdapter = new MySql.Data.MySqlClient.MySqlDataAdapter(MySqlCommand)) {
+			using (MySqlConnector.MySqlConnection MySqlConnection = new MySqlConnector.MySqlConnection(connection_string)) {
+				using (MySqlConnector.MySqlCommand MySqlCommand = new MySqlConnector.MySqlCommand(query ?? System.String.Empty , MySqlConnection)) {
+					using (MySqlConnector.MySqlDataAdapter MySqlDataAdapter = new MySqlConnector.MySqlDataAdapter(MySqlCommand)) {
 						try {
 							MySqlDataAdapter.Fill(DataSet);
 						}
-						catch (MySql.Data.MySqlClient.MySqlException MySqlException) {
+						catch (MySqlConnector.MySqlException MySqlException) {
 							error = MySqlException.Message;
 						}
 					}

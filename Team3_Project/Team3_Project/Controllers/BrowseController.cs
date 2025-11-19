@@ -1,6 +1,8 @@
-﻿namespace Team3_Project.Controllers {
-	public class BrowseController : System.Web.Mvc.Controller {
-		public System.Web.Mvc.ActionResult BrowseMovies() {
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace Team3_Project.Controllers {
+	public class BrowseController : Controller {
+		public IActionResult BrowseMovies() {
 			Databases.memdixyp_film.list[] list = Databases.memdixyp_film.list.random_lists();
 			System.Int32 index = list.Length;
 			Databases.memdixyp_film.view_list[][] view_list = new Databases.memdixyp_film.view_list[index][];
@@ -12,7 +14,7 @@
 			this.ViewBag.view_list = view_list;
 			return this.View();
 		}
-		public System.Web.Mvc.ActionResult SearchMovies(System.String Title) {
+		public IActionResult SearchMovies(System.String Title) {
 			System.Collections.Generic.List<Helpers.Watchable> resultList = new System.Collections.Generic.List<Helpers.Watchable>();
 			Helpers.ODBAPI api = new Helpers.ODBAPI();
             for(System.Int32 i = 1; i<5; i++)

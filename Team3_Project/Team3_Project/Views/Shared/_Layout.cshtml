@@ -36,7 +36,7 @@
                     <li class="nav-item w3-btn w3-black w3-hover-green w3-round-xxlarge w3-small">
                         <a class="nav-link" href="/Register/Register">Register</a>
                     </li>
-                    @if (Session["UserId"] == null)
+                    @if (Context.Session.GetInt32("UserId") == null)
                     {
                         <li class="nav-item w3-btn w3-black w3-hover-green w3-round-xxlarge w3-small">
                             <a class="nav-link" href="/Login/Login">Log in</a>

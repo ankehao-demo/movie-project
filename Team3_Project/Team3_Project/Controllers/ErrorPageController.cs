@@ -1,7 +1,9 @@
-﻿namespace Team3_Project.Controllers {
-	public class ErrorPageController : System.Web.Mvc.Controller {
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace Team3_Project.Controllers {
+	public class ErrorPageController : Controller {
 		// GET: ErrorPage
-		public System.Web.Mvc.ActionResult ErrorPage() {
+		public IActionResult ErrorPage() {
 			return this.View();
 		}
 	}

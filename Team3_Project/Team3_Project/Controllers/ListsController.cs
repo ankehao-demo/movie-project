@@ -1,10 +1,16 @@
-﻿namespace Team3_Project.Controllers {
-	public class ListsController : System.Web.Http.ApiController {
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace Team3_Project.Controllers {
+	[ApiController]
+	[Route("api/[controller]")]
+	public class ListsController : ControllerBase {
 		// GET api/<controller>
+		[HttpGet]
 		public System.Object Get() {
 			return this.NotFound();
 		}
 		// GET api/<controller>/5
+		[HttpGet("{id}")]
 		public System.Object Get(System.Int32 id) {
 			Databases.memdixyp_film.list list = Databases.memdixyp_film.list.get_list_by_id(id);
 			if (list.identifier.value == 0 || list.hidden.value == true) {
@@ -13,12 +19,15 @@
 			return list;
 		}
 		// POST api/<controller>
-		public void Post([System.Web.Http.FromBody]System.String value) {
+		[HttpPost]
+		public void Post([FromBody]System.String value) {
 		}
 		// PUT api/<controller>/5
-		public void Put(System.Int32 id , [System.Web.Http.FromBody]System.String value) {
+		[HttpPut("{id}")]
+		public void Put(System.Int32 id , [FromBody]System.String value) {
 		}
 		// DELETE api/<controller>/5
+		[HttpDelete("{id}")]
 		public void Delete(System.Int32 id) {
 		}
 	}

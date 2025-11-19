@@ -1,7 +1,9 @@
-﻿namespace Team3_Project.Controllers {
-	public class AvailableListViewController : System.Web.Mvc.Controller {
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace Team3_Project.Controllers {
+	public class AvailableListViewController : Controller {
 		// GET: AvailableListView
-		public System.Web.Mvc.ActionResult AvailableLists() {
+		public IActionResult AvailableLists() {
 			return this.View();
 		}
 	}
